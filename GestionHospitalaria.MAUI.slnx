@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GestionHospitalaria.AppMovil/GestionHospitalaria.AppMovil.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

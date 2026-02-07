@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GestionHospitalaria.AppMovil.Views.LoginPage"
+             Title="LoginPage">
+    <ScrollView>
+        <VerticalStackLayout Spacing="30" Padding="40,60,40,40" VerticalOptions="Center">
+
+            <Label Text="Gestion Hospitalaria"
+                   FontSize="32"
+                   HorizontalOptions="Center"
+                   TextColor="Black"
+                   FontAttributes="None" />
+
+            <Image Source="logo_farmacia.png"
+                   HeightRequest="180"
+                   WidthRequest="180"
+                   HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Usuario:" 
+                       FontSize="18" 
+                       TextColor="Black" />
+                <Entry x:Name="txtUsuario"
+                       Placeholder="CURP o correo electronico"
+                       PlaceholderColor="Silver"
+                       TextColor="Black"
+                       Keyboard="Email"/>
+                <BoxView HeightRequest="1" Color="Silver" HorizontalOptions="Fill" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Contraseña:" 
+                       FontSize="18" 
+                       TextColor="Black" />
+                <Entry x:Name="txtPassword"
+                       IsPassword="True"
+                       Placeholder="contraseña"
+                       PlaceholderColor="Silver"
+                       TextColor="Black" />
+                <BoxView HeightRequest="1" Color="Silver" HorizontalOptions="Fill" />
+            </VerticalStackLayout>
+
+            <Button Text="INGRESAR"
+                    Clicked="OnIngresarClicked"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    CornerRadius="5"
+                    HeightRequest="50"
+                    Margin="0,20,0,0"
+                    FontSize="16" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

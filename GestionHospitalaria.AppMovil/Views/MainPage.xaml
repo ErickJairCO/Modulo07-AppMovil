@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:GestionHospitalaria.AppMovil.ViewModels"
+             x:Class="GestionHospitalaria.AppMovil.Views.MainPage"
+             BackgroundColor="White">
+
+    <ContentPage.BindingContext>
+        <vm:HistorialViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *">
+
+        <Label Grid.Row="0" Text="Bienvenido" 
+               FontSize="32" Margin="30,40,0,10"
+               TextColor="Black" FontAttributes="None" />
+
+        <Frame Grid.Row="1" BackgroundColor="#2196F3" 
+               HasShadow="False" CornerRadius="0" HeightRequest="80" Padding="0">
+            <Label Text="HISTORIAL DE CONSULTAS" 
+                   TextColor="White" FontSize="20"
+                   HorizontalOptions="Center" VerticalOptions="Center" 
+                   FontAttributes="Bold" />
+        </Frame>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*, Auto" Margin="30,20">
+            <Entry Placeholder="Buscar consulta" PlaceholderColor="Silver" TextColor="Black" />
+            <Image Grid.Column="1" Source="search_icon.png" HeightRequest="25" VerticalOptions="Center" />
+        </Grid>
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Consultas}" Margin="20,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,10" ColumnDefinitions="Auto, *">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal" />
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#F0F0F0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Ellipse Grid.Column="0" WidthRequest="60" HeightRequest="60" 
+                                 Fill="#D1D9E0" VerticalOptions="Center" Margin="0,0,15,0"/>
+
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="{Binding FechaHora, StringFormat='Fecha: {0:dd/MM/yyyy}'}" 
+                                   FontSize="16" FontAttributes="Bold" TextColor="Black" />
+                            <Label Text="{Binding IdConsulta, StringFormat='ID Consulta: {0}'}" 
+                                   FontSize="14" TextColor="Gray" />
+                        </VerticalStackLayout>
+
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HistorialViewModel}}, Path=SeleccionarConsultaCommand}" 
+                                                  CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
